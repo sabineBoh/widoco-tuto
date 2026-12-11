@@ -1,0 +1,9 @@
+# Documentation générée : on versionne la source, pas la sortie
+out/*
+!out/.gitkeep
+
+# Configuration locale (noms de fichiers personnels)
+.env
+
+# Fabriqués par Docker
+*.log

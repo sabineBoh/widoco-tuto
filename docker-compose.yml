@@ -1,0 +1,58 @@
+# ---------------------------------------------------------------------------
+# Génération de documentation d'ontologies avec WIDOCO (v1.4.26)
+# Usage : docker compose run --rm widoco
+# L'ontologie à traiter se règle dans .env (ONTO_FILE=...)
+#
+# ⚠️ DEUX RÈGLES D'OR :
+# 1. PAS DE CARACTÈRES SPÉCIAUX dans « command » ( ; | > < ) :
+#    l'image officielle repasse la commande à un shell interne (sh -c),
+#    ces caractères y coupent/détournent la commande. Langues multiples :
+#    séparées par des TIRETS (ex. fr-en).
+# 2. -getOntologyMetadata et -confFile sont INCOMPATIBLES (doc officielle).
+#    On choisit l'un des deux modes :
+#      - MODE EXTRACTION (actif ci-dessous) : -getOntologyMetadata seul ;
+#      - MODE CONFIG : retirer -getOntologyMetadata et décommenter -confFile.
+# ---------------------------------------------------------------------------
+
+services:
+  widoco:
+    # Image officielle, version figée pour la reproductibilité du cours.
+    # Pour construire depuis les sources locales, commentez la ligne suivante
+    # et décommentez « build: . » plus bas.
+    image: ghcr.io/dgarijo/widoco:v1.4.26
+    # build: .
+
+    volumes:
+      # ENTRÉE : vos fichiers d'ontologies (.owl, .ttl, .rdf...)
+      # Accessibles dans le conteneur sous /usr/local/widoco/ontologies/
+      - ./Ontologies:/usr/local/widoco/ontologies
+
+      # SORTIE : la documentation HTML générée
+      # Écrite par le conteneur dans /usr/local/widoco/out/ -> dossier ./out local
+      - ./out:/usr/local/widoco/out
+
+      # MÉTADONNÉES : utilisé uniquement en MODE CONFIG (voir command)
+      - ./config:/usr/local/widoco/config
+
+    # IMPORTANT : ne jamais monter un volume directement sur
+    # /usr/local/widoco (il masquerait le jar de WIDOCO).
+    # Toujours des sous-dossiers, comme ci-dessus.
+
+    # Options passées à WIDOCO (workdir du conteneur = /usr/local/widoco,
+    # donc les chemins ci-dessous sont relatifs à ce dossier).
+    #
+    # ONTO_FILE : nom du fichier d'ontologie, défini dans .env
+    #             (valeur par défaut : exemple.ttl)
+    #
+    # OPTIONS COMMENTÉES :
+    #   -confFile config/metadata.properties  → MODE CONFIG (remplacer
+    #     alors -getOntologyMetadata ; cf. règles d'or ci-dessus)
+    #   -uniteSections                        → documentation en UN SEUL
+    #     fichier HTML (sinon sections séparées reliées par index-xx.html)
+    #   -webVowl / -oops / -htaccess          → enrichissements
+    command: >
+      -ontFile ontologies/${ONTO_FILE:-exemple.ttl}
+      -outFolder out
+      -getOntologyMetadata
+      -lang fr-en
+      -rewriteAll

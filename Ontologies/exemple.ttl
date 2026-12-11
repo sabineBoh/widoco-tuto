@@ -1,0 +1,58 @@
+# ---------------------------------------------------------------------------
+# Ontologie minimale servant d'exercice : « famille ».
+# En-tête annoté selon les bonnes pratiques WIDOCO (mode extraction).
+#
+# NOTES :
+# - conservez l'encodage UTF-8 et recopiez ce fichier intégralement ;
+#   un copier-coller partiel ou un encodage cassé empêche WIDOCO
+#   d'identifier l'ontologie (l'IRI ressort « null » => échec) ;
+# - pas de owl:priorVersion : WIDOCO tenterait de télécharger l'ancienne
+#   version en ligne pour générer un changelog (erreur attendue si l'URL
+#   est fictive ; la documentation est générée quand même).
+# ---------------------------------------------------------------------------
+
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dc:    <http://purl.org/dc/elements/1.1/> .
+@prefix vann:  <http://purl.org/vocab/vann/> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+<https://exemple.org/ontologies/famille> rdf:type owl:Ontology ;
+  dcterms:title "Ontologie Famille"@fr , "Family Ontology"@en ;
+  dcterms:description "Petite ontologie d'exercice decrivant des familles, des personnes et leurs relations de parente (parent/enfant, couple)."@fr ;
+  dc:creator "Alice Dupont" ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  owl:versionInfo "1.0.0" ;
+  dcterms:issued "2026-10-01"^^xsd:date ;
+  vann:preferredNamespacePrefix "fam" ;
+  vann:preferredNamespaceUri "https://exemple.org/ontologies/famille#" .
+
+#################################################################
+#    Classes
+#################################################################
+
+<https://exemple.org/ontologies/famille#Personne> rdf:type owl:Class ;
+  rdfs:label "Personne"@fr , "Person"@en ;
+  rdfs:comment "Une personne physique membre d'une famille."@fr .
+
+<https://exemple.org/ontologies/famille#Famille> rdf:type owl:Class ;
+  rdfs:label "Famille"@fr , "Family"@en ;
+  rdfs:comment "Un ensemble de personnes reliees par des liens de parente ou d'alliance."@fr .
+
+#################################################################
+#    Propriétés
+#################################################################
+
+<https://exemple.org/ontologies/famille#aPourParent> rdf:type owl:ObjectProperty ;
+  rdfs:label "a pour parent"@fr , "has parent"@en ;
+  rdfs:comment "Relie une personne a l'un de ses parents."@fr ;
+  rdfs:domain <https://exemple.org/ontologies/famille#Personne> ;
+  rdfs:range  <https://exemple.org/ontologies/famille#Personne> .
+
+<https://exemple.org/ontologies/famille#estMembreDe> rdf:type owl:ObjectProperty ;
+  rdfs:label "est membre de"@fr , "is member of"@en ;
+  rdfs:comment "Relie une personne a la famille dont elle est membre."@fr ;
+  rdfs:domain <https://exemple.org/ontologies/famille#Personne> ;
+  rdfs:range  <https://exemple.org/ontologies/famille#Famille> .
